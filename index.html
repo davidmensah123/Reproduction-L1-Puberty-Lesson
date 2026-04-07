@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puberty & Adolescence - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .drop-zone {
+            min-height: 100px;
+            transition: all 0.3s ease;
+        }
+
+        .draggable {
+            cursor: grab;
+            user-select: none;
+        }
+
+        .draggable:active {
+            cursor: grabbing;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 bg-white shadow-sm z-50">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+            <nav class="hidden md:flex space-x-6 text-sm font-medium ml-auto">
+                <a href="#intro" class="hover:text-blue-600">Introduction</a>
+                <a href="#vocabulary" class="hover:text-blue-600">Key Terms</a>
+                <a href="#growth" class="hover:text-blue-600">Growth</a>
+                <a href="#changes" class="hover:text-blue-600">Body Changes</a>
+                <a href="#concerns" class="hover:text-blue-600">Concerns</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 py-12 space-y-24">
+
+        <!-- Section 1: Intro -->
+        <section id="intro" class="fade-in text-center space-y-6">
+            <div class="inline-block p-2 bg-blue-100 rounded-full mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+            </div>
+            <h2 class="text-5xl font-extrabold tracking-tight">Understanding Puberty</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Puberty is a natural part of growing up. Let's explore the physical and emotional changes that happen as we move from childhood to adulthood.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6 mt-12">
+                <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 text-left">
+                    <h3 class="font-bold text-blue-800 text-lg mb-2">Learning Objectives</h3>
+                    <ul class="space-y-2 text-blue-900">
+                        <li class="flex items-center"><span class="mr-2 text-blue-400">●</span> Differentiate adolescence and puberty.</li>
+                        <li class="flex items-center"><span class="mr-2 text-blue-400">●</span> Identify body changes in males and females.</li>
+                    </ul>
+                </div>
+                <div class="bg-purple-50 p-6 rounded-2xl border border-purple-100 text-left">
+                    <h3 class="font-bold text-purple-800 text-lg mb-2">Key Keywords</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white border border-purple-200 rounded-full text-purple-700 font-medium">Puberty</span>
+                        <span class="px-3 py-1 bg-white border border-purple-200 rounded-full text-purple-700 font-medium">Adolescence</span>
+                        <span class="px-3 py-1 bg-white border border-purple-200 rounded-full text-purple-700 font-medium">Hormones</span>
+                        <span class="px-3 py-1 bg-white border border-purple-200 rounded-full text-purple-700 font-medium">Menstruation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Vocabulary Interactive -->
+        <section id="vocabulary" class="bg-white p-10 rounded-3xl shadow-xl border border-gray-100 space-y-8">
+            <div class="text-center">
+                <h3 class="text-3xl font-bold mb-4">The Big Difference</h3>
+                <p class="text-gray-500">Drag the correct terms to complete the statements.</p>
+            </div>
+
+            <div id="vocab-challenge" class="space-y-8">
+                <div class="flex justify-center gap-4 mb-6">
+                    <div id="term-adolescence" draggable="true" class="draggable bg-blue-600 text-white px-6 py-2 rounded-lg font-bold shadow-md hover:bg-blue-700 transition" ondragstart="drag(event)">Adolescence</div>
+                    <div id="term-puberty" draggable="true" class="draggable bg-purple-600 text-white px-6 py-2 rounded-lg font-bold shadow-md hover:bg-purple-700 transition" ondragstart="drag(event)">Puberty</div>
+                    <div id="term-hormones" draggable="true" class="draggable bg-green-600 text-white px-6 py-2 rounded-lg font-bold shadow-md hover:bg-green-700 transition" ondragstart="drag(event)">Hormones</div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="p-6 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">
+                        <div id="drop1" class="inline-block w-40 h-10 bg-white border-2 border-gray-300 rounded mx-2 align-middle drop-zone" ondrop="drop(event, 'adolescence')" ondragover="allowDrop(event)"></div>
+                        <span class="text-lg">is the process of development from childhood to adulthood.</span>
+                    </div>
+                    <div class="p-6 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">
+                        <div id="drop2" class="inline-block w-40 h-10 bg-white border-2 border-gray-300 rounded mx-2 align-middle drop-zone" ondrop="drop(event, 'puberty')" ondragover="allowDrop(event)"></div>
+                        <span class="text-lg">is the process of physical changes where a child matures into an adult capable of sexual reproduction.</span>
+                    </div>
+                    <div class="p-6 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">
+                        <div id="drop3" class="inline-block w-40 h-10 bg-white border-2 border-gray-300 rounded mx-2 align-middle drop-zone" ondrop="drop(event, 'hormones')" ondragover="allowDrop(event)"></div>
+                        <span class="text-lg">are chemical messengers that cause changes in the body.</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="vocab-feedback" class="text-center font-bold text-green-600 hidden">Perfect! You understand the key terms.</div>
+        </section>
+
+        <!-- Section 3: Growth Spurt -->
+        <section id="growth" class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h3 class="text-3xl font-bold mb-6">Growth Spurt</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    As a person grows, their height increases. But this growth isn't constant—there are periods where it speeds up significantly.
+                </p>
+                <div class="space-y-4">
+                    <div class="bg-white p-4 rounded-xl shadow-sm border">
+                        <label class="block text-sm font-semibold text-gray-500 mb-1">Check Height for Age:</label>
+                        <input type="range" id="ageRange" min="0" max="20" value="10" class="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between mt-4">
+                            <span class="text-2xl font-bold text-blue-600"><span id="ageLabel">10</span> years old</span>
+                            <span class="text-2xl font-bold text-gray-800">~<span id="heightLabel">135</span> cm</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 italic">According to the average growth data, a 20-year-old reaches approximately 175cm.</p>
+                </div>
+            </div>
+            <div class="relative bg-white p-6 rounded-3xl shadow-lg">
+                <!-- Simple SVG Graph Representation -->
+                <svg viewBox="0 0 400 300" class="w-full h-auto">
+                    <path d="M 40,260 Q 120,220 160,180 T 280,120 T 360,60" fill="none" stroke="#2563eb" stroke-width="4" />
+                    <circle id="graphPoint" cx="200" cy="150" r="6" fill="#ef4444" />
+                    <line x1="40" y1="260" x2="360" y2="260" stroke="#ccc" />
+                    <line x1="40" y1="260" x2="40" y2="40" stroke="#ccc" />
+                    <text x="360" y="280" font-size="12" text-anchor="end">Age (years)</text>
+                    <text x="30" y="40" font-size="12" transform="rotate(-90 30 40)" text-anchor="end">Height (cm)</text>
+                </svg>
+                <div class="absolute top-4 right-4 bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">Interactive Data</div>
+            </div>
+        </section>
+
+        <!-- Section 4: Body Changes Game -->
+        <section id="changes" class="space-y-10">
+            <div class="text-center">
+                <h3 class="text-3xl font-bold mb-4">Who experiences what?</h3>
+                <p class="text-gray-500">Sort the changes into the correct categories.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Males -->
+                <div class="space-y-4">
+                    <div class="bg-blue-100 p-4 rounded-t-2xl text-center font-bold text-blue-800">Males</div>
+                    <div id="male-zone" class="bg-blue-50 border-2 border-blue-200 rounded-b-2xl p-4 min-h-[300px] flex flex-col gap-2 drop-zone" ondrop="dropSorting(event, 'male')" ondragover="allowDrop(event)">
+                    </div>
+                </div>
+                
+                <!-- Both -->
+                <div class="space-y-4">
+                    <div class="bg-gray-100 p-4 rounded-t-2xl text-center font-bold text-gray-800">Both</div>
+                    <div id="both-zone" class="bg-gray-50 border-2 border-gray-200 rounded-b-2xl p-4 min-h-[300px] flex flex-col gap-2 drop-zone" ondrop="dropSorting(event, 'both')" ondragover="allowDrop(event)">
+                    </div>
+                </div>
+
+                <!-- Females -->
+                <div class="space-y-4">
+                    <div class="bg-pink-100 p-4 rounded-t-2xl text-center font-bold text-pink-800">Females</div>
+                    <div id="female-zone" class="bg-pink-50 border-2 border-pink-200 rounded-b-2xl p-4 min-h-[300px] flex flex-col gap-2 drop-zone" ondrop="dropSorting(event, 'female')" ondragover="allowDrop(event)">
+                    </div>
+                </div>
+            </div>
+
+            <div id="sorting-options" class="flex flex-wrap justify-center gap-3 p-6 bg-white rounded-2xl shadow-sm border">
+                <div id="change-voice" draggable="true" ondragstart="drag(event)" class="draggable px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium shadow-sm hover:border-blue-500" data-cat="male">Voice deepens</div>
+                <div id="change-facial" draggable="true" ondragstart="drag(event)" class="draggable px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium shadow-sm hover:border-blue-500" data-cat="male">Facial hair</div>
+                <div id="change-sperm" draggable="true" ondragstart="drag(event)" class="draggable px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium shadow-sm hover:border-blue-500" data-cat="male">Produce sperm</div>
+                <div id="change-chest" draggable="true" ondragstart="drag(event)" class="draggable px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium shadow-sm hover:border-blue-500" data-cat="male">Broad chest</div>
+                
+                <div id="change-pubic" draggable="true" ondragstart="drag(event)" class="draggable px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium shadow-sm hover:border-blue-500" data-cat="both">Pubic hair</div>
+                <div id="change-growth" draggable="true" ondragstart="drag(event)" class="draggable px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium shadow-sm hover:border-blue-500" data-cat="both">Growth spurt</div>
+                <div id="change-acne" draggable="true" ondragstart="drag(event)" class="draggable px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium shadow-sm hover:border-blue-500" data-cat="both">Skin acne</div>
+
+                <div id="change-breast" draggable="true" ondragstart="drag(event)" class="draggable px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium shadow-sm hover:border-blue-500" data-cat="female">Breasts develop</div>
+                <div id="change-hips" draggable="true" ondragstart="drag(event)" class="draggable px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium shadow-sm hover:border-blue-500" data-cat="female">Hips widen</div>
+                <div id="change-eggs" draggable="true" ondragstart="drag(event)" class="draggable px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium shadow-sm hover:border-blue-500" data-cat="female">Egg development</div>
+                <div id="change-period" draggable="true" ondragstart="drag(event)" class="draggable px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium shadow-sm hover:border-blue-500" data-cat="female">Periods start</div>
+            </div>
+        </section>
+
+        <!-- Section 5: Teenage Concerns -->
+        <section id="concerns" class="space-y-12">
+            <div class="text-center">
+                <h3 class="text-3xl font-bold mb-4 text-orange-600">Teen Advice Column</h3>
+                <p class="text-gray-500">Read these letters and provide advice based on what you've learned.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Megan's Letter -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border-t-4 border-pink-400 relative">
+                    <div class="absolute -top-4 -left-4 bg-pink-400 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold">M</div>
+                    <p class="italic text-gray-700 leading-relaxed mb-6">
+                        "I feel I am different. All my friends have started wearing bras and have had their periods. None of these have happened to me... I am 14 and much taller than them. Any advice?"
+                    </p>
+                    <textarea class="w-full p-4 bg-pink-50 rounded-xl text-sm border-none focus:ring-2 focus:ring-pink-300 outline-none" rows="4" placeholder="Write your response to Megan..."></textarea>
+                    <button class="mt-4 w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600 transition font-bold" onclick="showThankYou(this)">Send Advice</button>
+                </div>
+
+                <!-- Dave's Letter -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg border-t-4 border-blue-400 relative">
+                    <div class="absolute -top-4 -left-4 bg-blue-400 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold">D</div>
+                    <p class="italic text-gray-700 leading-relaxed mb-6">
+                        "I am a 13-year-old boy... I have developed acute acne and sweat profusely. I also struggle with wet dreams. My facial hair is sparse and makes me feel ugly. I need help."
+                    </p>
+                    <textarea class="w-full p-4 bg-blue-50 rounded-xl text-sm border-none focus:ring-2 focus:ring-blue-300 outline-none" rows="4" placeholder="Write your response to Dave..."></textarea>
+                    <button class="mt-4 w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition font-bold" onclick="showThankYou(this)">Send Advice</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-12 text-center text-sm">
+        <p>&copy; 2024 - Educational Resource</p>
+        <p class="mt-2 italic">Puberty is a journey, not a race. Everyone starts and finishes at different times.</p>
+    </footer>
+
+    <script>
+        // --- Drag and Drop Logic ---
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        // Vocabulary Drop
+        function drop(ev, expected) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            
+            if (data.includes(expected)) {
+                ev.target.innerHTML = '';
+                ev.target.appendChild(draggedElement);
+                ev.target.classList.remove('bg-white', 'border-gray-300');
+                ev.target.classList.add('bg-opacity-20', 'border-transparent');
+                checkVocabComplete();
+            } else {
+                draggedElement.classList.add('shake');
+                setTimeout(() => draggedElement.classList.remove('shake'), 500);
+            }
+        }
+
+        function checkVocabComplete() {
+            const drops = document.querySelectorAll('.drop-zone');
+            let complete = true;
+            drops.forEach(d => {
+                if (d.id.startsWith('drop') && d.children.length === 0) complete = false;
+            });
+            if (complete) document.getElementById('vocab-feedback').classList.remove('hidden');
+        }
+
+        // Sorting Game Drop
+        function dropSorting(ev, category) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            const el = document.getElementById(data);
+            const targetCat = el.getAttribute('data-cat');
+
+            if (targetCat === category) {
+                ev.currentTarget.appendChild(el);
+                el.classList.add('w-full', 'mb-2');
+                el.classList.remove('shadow-sm');
+                el.style.cursor = 'default';
+                el.setAttribute('draggable', 'false');
+            }
+        }
+
+        // --- Growth Spurt Chart ---
+        const ageRange = document.getElementById('ageRange');
+        const ageLabel = document.getElementById('ageLabel');
+        const heightLabel = document.getElementById('heightLabel');
+        const graphPoint = document.getElementById('graphPoint');
+
+        ageRange.addEventListener('input', (e) => {
+            const age = parseInt(e.target.value);
+            ageLabel.innerText = age;
+            
+            // Simplified growth curve calculation
+            let height;
+            if (age < 5) height = 50 + (age * 12);
+            else if (age < 12) height = 110 + (age - 5) * 5;
+            else if (age < 16) height = 145 + (age - 12) * 8;
+            else height = 170 + (age - 16) * 1.25;
+
+            heightLabel.innerText = Math.round(height);
+            
+            // Move graph dot (svg coords)
+            const x = 40 + (age * 16);
+            const y = 260 - (height * 1.14); // Scaled for 300 height
+            graphPoint.setAttribute('cx', x);
+            graphPoint.setAttribute('cy', y);
+        });
+
+        // --- Teen Advice Interaction ---
+        function showThankYou(btn) {
+            const parent = btn.parentElement;
+            const text = parent.querySelector('textarea').value;
+            if (text.length < 5) {
+                alert("Please write a bit more advice first!");
+                return;
+            }
+            parent.innerHTML = `
+                <div class="flex flex-col items-center justify-center py-12 text-center fade-in">
+                    <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold">Advice Sent!</h4>
+                    <p class="text-gray-500 text-sm mt-2">Thank you for being supportive and helping your peers understand puberty.</p>
+                </div>
+            `;
+        }
+
+        // Initialize graph point
+        ageRange.dispatchEvent(new Event('input'));
+    </script>
+</body>
+</html>
